@@ -3,7 +3,7 @@ const { z } = require('zod');
 
 const requestBodySchema = z.object({
     cab_id: z.number().int().positive().optional().nullable(),
-    pickup_location_text: z.string().min(5).optional().nullable(),
+    pickup_location_text: z.string().min(2).optional().nullable(),
     destination: z.string({
         required_error: 'Destination is required'
     }).min(3, 'Destination must be at least 3 characters'),
